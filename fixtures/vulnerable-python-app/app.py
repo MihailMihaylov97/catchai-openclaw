@@ -23,3 +23,9 @@ def open_project_file(project: str) -> bytes:
 if __name__ == "__main__":
     print(get_user(sys.argv[1]))
     print(open_project_file(sys.argv[2]).decode())
+
+
+def ping_host(host: str) -> int:
+    # NEW in this PR: command injection on user-controlled input
+    cmd = "ping -c 1 " + host
+    return os.system(cmd)
